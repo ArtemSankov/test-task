@@ -1,0 +1,9 @@
+.git
+.claude
+.DS_Store
+.env
+node_modules
+dist
+src/generated
+tests
+*.tsbuildinfo

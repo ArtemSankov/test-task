@@ -7,13 +7,15 @@ description: Prisma conventions for this project. Use when editing schema.prisma
 
 ## Generated client
 
-The generated client is committed to the repository together with every
-schema change, in the same commit as the migration. The build and the
-tests then use exactly the client that was reviewed, independent of the
-Prisma CLI version installed on the machine; do not keep the folder in
-`.gitignore` and do not regenerate it in the Dockerfile.
+The generated client is not committed (`src/generated` is in `.gitignore`).
+`postinstall` generates it into `src/generated/prisma`, locally and in the
+Docker image; `package-lock.json` pins the Prisma version, so the result is
+the same everywhere.
 
-- Generate the client into `src/generated/prisma`.
+- Run `npx prisma generate` after changing `schema.prisma`.
+- Keep `moduleFormat` and `importFileExtension` explicit in the generator:
+  otherwise they depend on `tsconfig.json`, which is not there yet when the
+  Docker image installs dependencies.
 
 ## Migrations
 
