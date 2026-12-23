@@ -11,13 +11,29 @@ services:
       timeout: 5s
       retries: 10
 
-  app:
-    build: .
+  migrate:
+    build:
+      context: .
+      target: migrate
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
     depends_on:
       db:
         condition: service_healthy
+
+  app:
+    build:
+      context: .
+      target: app
+    deploy:
+      replicas: 2
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   nginx:
     image: nginx:alpine
@@ -26,7 +42,8 @@ services:
     ports:
       - "3000:80"
     depends_on:
-      - app
+      app:
+        condition: service_healthy
 
 volumes:
   db-data:
