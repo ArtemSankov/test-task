@@ -1,0 +1,88 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`wallet computes the seeded wallet 1`] = `
+[
+  {
+    "available": "5423.68",
+    "balance": "5723.68",
+    "currency": "USD",
+    "id": 101,
+    "transactions": 30,
+  },
+  {
+    "available": "301.23",
+    "balance": "501.23",
+    "currency": "USD",
+    "id": 102,
+    "transactions": 4,
+  },
+  {
+    "available": "972.62",
+    "balance": "972.62",
+    "currency": "EUR",
+    "id": 103,
+    "transactions": 8,
+  },
+  {
+    "available": "0.00",
+    "balance": "0.00",
+    "currency": "GBP",
+    "id": 104,
+    "transactions": 0,
+  },
+]
+`;
+
+exports[`wallet computes the seeded wallet 2`] = `
+[
+  {
+    "count": 1,
+    "currency": "USD",
+    "expense": "0.00",
+    "income": "2500.10",
+    "month": "2025-12",
+  },
+  {
+    "count": 7,
+    "currency": "USD",
+    "expense": "265.66",
+    "income": "2550.40",
+    "month": "2026-01",
+  },
+  {
+    "count": 4,
+    "currency": "EUR",
+    "expense": "59.97",
+    "income": "1012.00",
+    "month": "2026-02",
+  },
+  {
+    "count": 10,
+    "currency": "USD",
+    "expense": "1212.33",
+    "income": "226.77",
+    "month": "2026-02",
+  },
+  {
+    "count": 3,
+    "currency": "EUR",
+    "expense": "0.10",
+    "income": "20.69",
+    "month": "2026-03",
+  },
+  {
+    "count": 2,
+    "currency": "USD",
+    "expense": "64.50",
+    "income": "2500.10",
+    "month": "2026-03",
+  },
+  {
+    "count": 1,
+    "currency": "USD",
+    "expense": "9.97",
+    "income": "0.00",
+    "month": "2026-12",
+  },
+]
+`;

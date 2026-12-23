@@ -7,6 +7,8 @@ import { appConfig } from './config/app.config.js';
 import { databaseConfig } from './config/database.config.js';
 import { graphqlConfig } from './config/graphql.config.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { TransactionsModule } from './transactions/transactions.module.js';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { PrismaModule } from './prisma/prisma.module.js';
       ...graphqlConfig.asProvider(),
     }),
     PrismaModule,
+    UsersModule,
+    TransactionsModule,
   ],
   providers: [AppResolver],
 })
